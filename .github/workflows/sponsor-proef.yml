@@ -1,0 +1,21 @@
+name: Isolated sponsor approval test
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  preview:
+    name: Ungated preview check
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "PREVIEW_CHECK_OK"
+  protected-probe:
+    name: Protected dummy step
+    needs: preview
+    environment: sponsor-gate-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "DUMMY_STEP_EXECUTED"
